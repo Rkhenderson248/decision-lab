@@ -177,7 +177,7 @@ elif stage == "Scoreboard":
             z.append(rates.values)
             ytext.append([f"{v:.0%}" if pd.notna(v) else "" for v in rates.values])
         fig = go.Figure(go.Heatmap(z=z, x=GROUPS, y=[R.label(m) for m in models], zmin=0, zmax=1,
-                                   colorscale=[[0, t.S2], [.6, "#1B2A26"], [1, t.S1]], text=ytext, texttemplate="%{text}", showscale=False))
+                                   colorscale=[[0, t.S2], [.6, "#0A2330"], [1, t.S1]], text=ytext, texttemplate="%{text}", showscale=False))
         fig.update_layout(title=dict(text="Pass rate by question group", font=dict(size=13)))
         t.chart(fig, 120 + 60 * len(models))
         fig = go.Figure()

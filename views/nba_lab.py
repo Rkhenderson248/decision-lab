@@ -126,7 +126,7 @@ elif stage == "Response model":
         rows = [f"{s}" for s in M.SEGMENTS] + [f"{a} fans" for a in D.AFFINITY]
         masks = [seg == s for s in M.SEGMENTS] + [aff == a for a in D.AFFINITY]
         z = np.array([(S.v_hat[m][:, 1:] - S.v_hat[m][:, [0]]).mean(0) for m in masks])
-        fig = go.Figure(go.Heatmap(z=z, x=D.ACTIONS[1:], y=rows, colorscale=[[0, t.S2], [.5, "#1B2A26"], [1, t.S1]], zmid=0,
+        fig = go.Figure(go.Heatmap(z=z, x=D.ACTIONS[1:], y=rows, colorscale=[[0, t.S2], [.5, "#0A2330"], [1, t.S1]], zmid=0,
                                    text=[[f"{v:+.1f}" for v in r] for r in z], texttemplate="%{text}", colorbar=dict(title="$")))
         fig.update_layout(title=dict(text="Predicted profit vs no contact, $ per customer", font=dict(size=13)), yaxis=dict(autorange="reversed"))
         t.chart(fig, 360)
@@ -161,7 +161,7 @@ elif stage == "Choose within limits":
         u = S.uplift.iloc[::60]
         fig = go.Figure()
         fig.add_scatter(x=u.share, y=u.random, name="Random order", line=dict(color=t.BASE, dash="dot"))
-        fig.add_scatter(x=u.share, y=u.model, name="Model's order", line=dict(color=t.S1, width=2.5), fill="tonexty", fillcolor="rgba(203,250,124,.08)")
+        fig.add_scatter(x=u.share, y=u.model, name="Model's order", line=dict(color=t.S1, width=2.5), fill="tonexty", fillcolor="rgba(95,224,208,.08)")
         fig.update_layout(xaxis_title="Share of customers contacted, best first", yaxis_title="True profit gain vs no contact, $ a month",
                           xaxis_tickformat=".0%", legend=dict(orientation="h", y=1.15))
         t.chart(fig, 380)

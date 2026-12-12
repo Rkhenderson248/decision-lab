@@ -37,14 +37,14 @@ from lab.cu import models as M  # noqa: E402
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "sample-decision-diagnostic.pdf")
 FONTS = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/fonts")
 
-PETROL = colors.HexColor("#0F4640")
-INK = colors.HexColor("#0E1311")
+PETROL = colors.HexColor("#0B4650")
+INK = colors.HexColor("#03111A")
 GRAPHITE = colors.HexColor("#4A534D")
-MUTED = colors.HexColor("#6B756E")
+MUTED = colors.HexColor("#64808A")
 GRID = colors.HexColor("#E1E4DE")
 MIST = colors.HexColor("#F1F2EE")
-LUME = colors.HexColor("#7FD0BE")
-ORANGE = "#D9772B"
+LUME = colors.HexColor("#6FD3D6")
+ORANGE = "#F07F4F"
 TEAL = "#008A73"
 
 pdfmetrics.registerFont(TTFont("Display", str(FONTS / "Bodoni-500.ttf")))
@@ -56,8 +56,8 @@ pdfmetrics.registerFontFamily("Text", normal="Text", bold="TextBold", italic="Te
 for f in ("Schibsted-400.ttf", "Schibsted-600.ttf"):
     font_manager.fontManager.addfont(str(FONTS / f))
 plt.rcParams.update({"font.family": font_manager.FontProperties(fname=str(FONTS / "Schibsted-400.ttf")).get_name(),
-                     "font.size": 9, "axes.edgecolor": "#E1E4DE", "axes.labelcolor": "#6B756E", "xtick.color": "#6B756E",
-                     "ytick.color": "#6B756E", "axes.spines.top": False, "axes.spines.right": False})
+                     "font.size": 9, "axes.edgecolor": "#E1E4DE", "axes.labelcolor": "#64808A", "xtick.color": "#64808A",
+                     "ytick.color": "#64808A", "axes.spines.top": False, "axes.spines.right": False})
 
 S = {
     "eyebrow": ParagraphStyle("eyebrow", fontName="TextBold", fontSize=8, leading=11, textColor=PETROL, spaceAfter=6),
@@ -154,16 +154,16 @@ fig, ax = plt.subplots(figsize=(6.5, 2.4))
 ax.plot(ct["cutoff"], ct["profit"] * annual / 1e6, color=TEAL, lw=2)
 ax.axhline(legacy["profit"] * annual / 1e6, color=ORANGE, lw=1.2, ls="--")
 ax.text(ct["cutoff"].min() + 2, legacy["profit"] * annual / 1e6 + 0.05, "Current policy", color=ORANGE, fontsize=8)
-ax.axvline(rec_row["cutoff"], color="#0E1311", lw=0.8)
+ax.axvline(rec_row["cutoff"], color="#03111A", lw=0.8)
 ax.text(rec_row["cutoff"] + 2, ax.get_ylim()[1] * 0.92, f"Recommended cut-off {int(rec_row['cutoff'])}", fontsize=8)
-ax.axvline(vol_cut, color="#A3ABA5", lw=0.8, ls=":")
+ax.axvline(vol_cut, color="#9AAFB5", lw=0.8, ls=":")
 ax.set_xlabel("Score cut-off")
 ax.set_ylabel("Annual profit ($M)")
 ax.grid(axis="y", color="#EDEFEA")
 chart_profit = fig_to_image(fig, 6.5)
 
 fig, ax = plt.subplots(figsize=(3.1, 2.5))
-ax.plot(cal["score"], cal["actual"] * 100, color="#0E1311", lw=1.6, marker="o", ms=3, label="Actual")
+ax.plot(cal["score"], cal["actual"] * 100, color="#03111A", lw=1.6, marker="o", ms=3, label="Actual")
 ax.plot(cal["score"], cal["kgb"] * 100, color=ORANGE, lw=1.6, marker="o", ms=3, label="Approved-only model")
 ax.plot(cal["score"], cal["ri"] * 100, color=TEAL, lw=1.6, marker="o", ms=3, label="With reject inference")
 ax.set_xlabel("Score")
@@ -177,7 +177,7 @@ ca = ct[ct["cutoff"] <= 660]
 ax.plot(ca["cutoff"], ca["air"], color=TEAL, lw=1.8)
 ax.axhspan(0, 0.8, color=ORANGE, alpha=0.08)
 ax.axhline(0.8, color=ORANGE, lw=1, ls="--")
-ax.axvline(rec_row["cutoff"], color="#0E1311", lw=0.8)
+ax.axvline(rec_row["cutoff"], color="#03111A", lw=0.8)
 ax.set_ylim(0.5, 1.02)
 ax.set_xlabel("Score cut-off")
 ax.set_ylabel("Adverse impact ratio")
