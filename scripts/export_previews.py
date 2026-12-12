@@ -152,12 +152,47 @@ def lending() -> dict:
     }
 
 
-PACKS = {"forecasting": forecasting, "credit-risk": credit, "subscriber-lab": subscriber, "lending-lab": lending}
+def nba() -> dict:
+    from lab.nba import data as D, models as M
+    S = M.run()
+    n, v = len(S.v_hat), S.v_hat
+    rules = S.policies["Current rules"].action
+    pred = lambda act: float(v[np.arange(n), act].mean() * n)        # noqa: E731  model-predicted profit a month
+    bundles = [0, 2500, 5000, 7500, 10000, 15000]
+    caps = [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 1.0]
+    grid = {}
+    for b in bundles:
+        for c in caps:
+            act, sh = M.constrained(v, {"Gear bundle": b, "10% coupon": M.CAPACITY["10% coupon"]}, c)
+            grid[f"{b}|{c}"] = {"mix": [int(x) for x in np.bincount(act, minlength=M.A)], "profit": r(pred(act), 0),
+                                "bundle_price": r(sh["Gear bundle"], 2), "contact_price": r(sh["Contact slot"], 2)}
+    dr = S.ope[S.ope.estimator == "Doubly robust"].set_index("policy")
+    return {
+        "kind": "mix",
+        "title": "Next best action",
+        "question": "Who gets which offer when bundles, coupons and attention are scarce?",
+        "actions": D.ACTIONS, "customers": n, "bundles": bundles, "caps": caps,
+        "defaults": {"bundles": M.CAPACITY["Gear bundle"], "cap": M.CONTACT_CAP, "coupons": M.CAPACITY["10% coupon"]},
+        "grid": grid,
+        "rules": {"mix": [int(x) for x in np.bincount(rules, minlength=M.A)], "profit": r(pred(rules), 0)},
+        "nolimits": r(pred(v.argmax(1)), 0),
+        "shipped_gain": [r(x * n, 0) for x in S.gain],
+        "auc": r(S.auc),
+        "stages": ["The log", "Response model", "Choose within limits", "Judge before launch", "Guardrails", "Roll out"],
+        "note": "Profit is the response model's prediction for 60,000 customers in a month; the shipped policy's +$195K is "
+                "the doubly robust estimate on held-out customers, with guardrails.",
+    }
+
+
+PACKS = {"forecasting": forecasting, "credit-risk": credit, "subscriber-lab": subscriber, "lending-lab": lending, "next-best-action": nba}
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "previews")
+    only = sys.argv[2:]                                           # optional: export only these packs
     out.mkdir(parents=True, exist_ok=True)
     for key, fn in PACKS.items():
+        if only and key not in only:
+            continue
         pack = fn()
         pack["app"] = key
         (out / f"{key}.json").write_text(json.dumps(pack, separators=(",", ":")))
