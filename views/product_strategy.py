@@ -11,7 +11,7 @@ from lab import strategy_engine as se
 from lab import theme as t
 from lab import widgets as w
 
-DIM_COLORS = {"demand": "#CBFA7C", "access": "#B9A6EC", "risk": "#96DFCB", "economics": "#EF936F", "competition": "#A6B8AE"}
+DIM_COLORS = {"demand": "#5FE0D0", "access": "#A9B8FF", "risk": "#8FE6DA", "economics": "#FF9C7A", "competition": "#93B9C2"}
 STEPS = ["1 · Frame", "2 · Explore", "3 · Decide", "4 · Economics", "5 · Brief"]
 PILL = {
     "observed": '<span class="lab-pill">Observed</span>',
@@ -212,11 +212,11 @@ elif step == STEPS[1]:
     fig = go.Figure()
     rest = frame[~frame.top]
     fig.add_trace(go.Scatter(x=rest.competition, y=rest.demand, mode="markers", name="Other markets", text=rest.market,
-                             marker=dict(size=7, color="rgba(166,184,174,.45)"),
+                             marker=dict(size=7, color="rgba(147,185,194,.45)"),
                              hovertemplate="%{text}<br>Competition openness %{x:.0f}<br>Demand %{y:.0f}<extra></extra>"))
     hi = frame[frame.top]
     fig.add_trace(go.Scatter(x=hi.competition, y=hi.demand, mode="markers", name="Top ten at your weights", text=hi.market,
-                             marker=dict(size=11, color="#CBFA7C", line=dict(width=1, color="#101B1B")),
+                             marker=dict(size=11, color="#5FE0D0", line=dict(width=1, color="#04141C")),
                              hovertemplate="%{text}<br>Competition openness %{x:.0f}<br>Demand %{y:.0f}<extra></extra>"))
     fig.update_xaxes(title="Competitive openness (higher = easier to enter)", range=[0, 100])
     fig.update_yaxes(title="Demand score", range=[0, 100])
@@ -235,7 +235,7 @@ elif step == STEPS[1]:
     for i, key in enumerate(picks):
         cmp_fig.add_trace(go.Bar(name=mname(key)[:34], x=[se.DIMENSIONS[k][0] for k in se.DIM_KEYS],
                                  y=[ok.loc[key, k] for k in se.DIM_KEYS],
-                                 marker_color=["#CBFA7C", "#B9A6EC", "#96DFCB"][i]))
+                                 marker_color=["#5FE0D0", "#A9B8FF", "#8FE6DA"][i]))
     cmp_fig.update_layout(barmode="group")
     cmp_fig.update_yaxes(title="Score (0-100, higher is better)", range=[0, 100])
     t.chart(cmp_fig, 340)
@@ -395,17 +395,17 @@ elif step == STEPS[3]:
     ])
     years = ["Launch"] + [f"Year {i}" for i in range(1, horizon + 1)]
     fig = go.Figure()
-    for name, color in [("Downside", "#EF936F"), ("Base", "#CBFA7C"), ("Upside", "#96DFCB")]:
+    for name, color in [("Downside", "#FF9C7A"), ("Base", "#5FE0D0"), ("Upside", "#8FE6DA")]:
         r = se.economics(**inputs, scenario=name)
         fig.add_trace(go.Scatter(x=years, y=r["cumulative"], mode="lines+markers", name=name, line=dict(color=color, width=3 if name == scenario else 1.5),
                                  opacity=1 if name == scenario else 0.55))
-    fig.add_hline(y=0, line_color="rgba(166,184,174,.4)")
+    fig.add_hline(y=0, line_color="rgba(147,185,194,.4)")
     fig.update_yaxes(title="Cumulative net ($)", tickformat="$,.0f")
     t.chart(fig, 340)
     tor = se.tornado(inputs)
     tf = go.Figure()
-    tf.add_trace(go.Bar(y=tor.input, x=tor.down, orientation="h", name="Input 20% lower", marker_color="#EF936F"))
-    tf.add_trace(go.Bar(y=tor.input, x=tor.up, orientation="h", name="Input 20% higher", marker_color="#CBFA7C"))
+    tf.add_trace(go.Bar(y=tor.input, x=tor.down, orientation="h", name="Input 20% lower", marker_color="#FF9C7A"))
+    tf.add_trace(go.Bar(y=tor.input, x=tor.up, orientation="h", name="Input 20% higher", marker_color="#5FE0D0"))
     tf.update_layout(barmode="relative", title="What moves the result most (change in net, base case)")
     tf.update_xaxes(title="Change in net ($)", tickformat="$,.0f")
     t.chart(tf, 320)
@@ -500,8 +500,8 @@ else:
 <p class="foot">Data vintage: {_html.escape(vintage)}. Built from public Census, HMDA and FHFA data by Richard Henderson as a portfolio project.</p>
 """
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Market expansion brief</title>
-<style>body{{font:15px/1.6 Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#142322}}h1{{font:700 30px Helvetica,Arial,sans-serif;margin:0 0 4px}}
-h2{{font:700 13px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d6a5c;margin:26px 0 6px;border-top:1px solid #ccd6d0;padding-top:14px}}
+<style>body{{font:15px/1.6 Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#0B1D27}}h1{{font:700 30px Helvetica,Arial,sans-serif;margin:0 0 4px}}
+h2{{font:700 13px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d6a5c;margin:26px 0 6px;border-top:1px solid #C6D8DC;padding-top:14px}}
 .tag{{font:12px Helvetica,Arial,sans-serif;color:#8a4b30}}.big{{font:700 22px Helvetica,Arial,sans-serif}}small{{font-weight:400;text-transform:none;letter-spacing:0}}.foot{{font-size:12px;color:#667}}</style></head><body>{body}</body></html>"""
 
     st.markdown(f'<div class="lab-reco"><div class="e">Recommended direction · {t.esc(cls)}</div>'
@@ -515,7 +515,7 @@ h2{{font:700 13px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform
          "note": "Of the market"},
     ])
     with st.container(border=True):
-        st.markdown("<style>.ps-brief h1{font-size:1.9rem!important;margin:0 0 .2rem}.ps-brief h2{font-size:.74rem!important;letter-spacing:.16em;text-transform:uppercase;color:#CBFA7C;margin:1.4rem 0 .4rem;border-top:1px solid #263E36;padding-top:.9rem}.ps-brief h2 small{text-transform:none;letter-spacing:0;color:#A6B8AE;font-size:.8rem}.ps-brief .big{font-size:1.35rem;font-weight:700}.ps-brief .tag{color:#F2A887;font-size:.85rem}.ps-brief .foot{color:#A6B8AE;font-size:.82rem}</style>" + f'<div class="ps-brief">{body}</div>', unsafe_allow_html=True)
+        st.markdown("<style>.ps-brief h1{font-size:1.9rem!important;margin:0 0 .2rem}.ps-brief h2{font-size:.74rem!important;letter-spacing:.16em;text-transform:uppercase;color:#5FE0D0;margin:1.4rem 0 .4rem;border-top:1px solid #1F4656;padding-top:.9rem}.ps-brief h2 small{text-transform:none;letter-spacing:0;color:#93B9C2;font-size:.8rem}.ps-brief .big{font-size:1.35rem;font-weight:700}.ps-brief .tag{color:#FFB59A;font-size:.85rem}.ps-brief .foot{color:#93B9C2;font-size:.82rem}</style>" + f'<div class="ps-brief">{body}</div>', unsafe_allow_html=True)
     st.download_button("Download the brief (HTML, print to PDF)", page, file_name="market-expansion-brief.html", mime="text/html",
                        icon=":material/download:")
     with st.expander("How the recommendation class is decided"):

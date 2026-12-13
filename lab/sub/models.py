@@ -138,7 +138,7 @@ def segments() -> Segments:
 
 
 SEGMENT_ORDER = list(D.PERSONAS)
-SEG_COLORS = dict(zip(SEGMENT_ORDER, ["#CBFA7C", "#EF936F", "#8FA2F0", "#E07AA0", "#D9C24A", "#5CC3EE"]))
+SEG_COLORS = dict(zip(SEGMENT_ORDER, ["#5FE0D0", "#FF9C7A", "#7AA8FF", "#E07AA0", "#F3D27A", "#5CC3EE"]))
 
 
 # ---------------------------------------------------------------------------

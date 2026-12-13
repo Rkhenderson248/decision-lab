@@ -11,14 +11,14 @@ showErrorDetails = "none"
 
 [theme]
 base = "dark"
-primaryColor = "#CBFA7C"
-backgroundColor = "#101B1B"
-secondaryBackgroundColor = "#1B2A26"
-textColor = "#F0F7ED"
-borderColor = "#263E36"
-dataframeBorderColor = "#263E36"
-dataframeHeaderBackgroundColor = "#1B2A26"
-linkColor = "#CBFA7C"
+primaryColor = "#5FE0D0"
+backgroundColor = "#04141C"
+secondaryBackgroundColor = "#0A2330"
+textColor = "#E8F7F6"
+borderColor = "#1F4656"
+dataframeBorderColor = "#1F4656"
+dataframeHeaderBackgroundColor = "#0A2330"
+linkColor = "#5FE0D0"
 linkUnderline = false
 showWidgetBorder = true
 showSidebarBorder = true
@@ -30,13 +30,13 @@ headingFont = "Space Grotesk, sans-serif"
 headingFontWeights = [700, 700, 700, 600, 600, 600]
 metricValueFontWeight = 700
 codeFont = "monospace"
-greenColor = "#CBFA7C"
-orangeColor = "#EF936F"
-blueColor = "#8FA2F0"
-redColor = "#EF936F"
-yellowColor = "#D9C24A"
-chartCategoricalColors = ["#CBFA7C", "#EF936F", "#8FA2F0"]
-chartSequentialColors = ["#16241F", "#1F3A2C", "#2B5135", "#3A693C", "#4D8243", "#649B4B", "#7FB554", "#9BCF5E", "#B5E66B", "#CBFA7C"]
+greenColor = "#5FE0D0"
+orangeColor = "#FF9C7A"
+blueColor = "#7AA8FF"
+redColor = "#FF9C7A"
+yellowColor = "#F3D27A"
+chartCategoricalColors = ["#5FE0D0", "#FF9C7A", "#7AA8FF"]
+chartSequentialColors = ["#0E2836", "#143A48", "#1A4E5B", "#21646D", "#287A80", "#309193", "#3AA7A6", "#44BDB8", "#52D3C8", "#5FE0D0"]
 
 [[theme.fontFaces]]
 family = "Inter"
@@ -57,4 +57,4 @@ weight = "400 900"
 style = "italic"
 
 [theme.sidebar]
-backgroundColor = "#142322"
+backgroundColor = "#0B1D27"

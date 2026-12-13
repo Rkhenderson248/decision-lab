@@ -172,6 +172,6 @@ tests/                  page smoke tests (pytest + streamlit AppTest)
 
 ## Design notes
 
-- Colors follow the site: porcelain `#FAFAF8`, petrol `#0F4640`, aqua `#7FD0BE`. Charts use three series hues (teal `#008A73`, orange `#D9772B`, indigo `#5B6CB8`). All three pass color-vision separation checks, both adjacent and all-pairs.
+- Colors follow the site: porcelain `#FAFAF8`, petrol `#0B4650`, aqua `#6FD3D6`. Charts use three series hues (teal `#008A73`, orange `#F07F4F`, indigo `#5B6CB8`). All three pass color-vision separation checks, both adjacent and all-pairs.
 - Every chart has a hover layer and a title that names it. Two-series charts are direct-labeled or carry a legend.
 - Each page ends with a plain-language "how this works" panel and a data disclaimer.

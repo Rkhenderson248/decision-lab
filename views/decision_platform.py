@@ -26,7 +26,7 @@ cui.css()
 STAGES = ["Ingest", "Model", "Metrics", "Train", "Serve", "Monitor", "Architecture"]
 KEYS = {s.lower(): s for s in STAGES}
 ROOT = Path(__file__).resolve().parent.parent
-LAYER_COLOR = {"bronze": "#C9935A", "silver": "#A6B8AE", "gold": "#CBFA7C"}
+LAYER_COLOR = {"bronze": "#E3A06F", "silver": "#93B9C2", "gold": "#5FE0D0"}
 
 t.header(
     "Project · data & ML engineering · public mortgage data",
@@ -72,14 +72,14 @@ def flow_diagram(active: str | None = None) -> str:
     for i, (k, a, b) in enumerate(steps):
         on = k == active
         cells.append(
-            f'<div style="flex:1;min-width:120px;padding:12px 12px 10px;border:1px solid {"#CBFA7C" if on else "#263E36"};'
-            f'background:{"rgba(203,250,124,.08)" if on else "#142322"}">'
-            f'<div style="font:700 .66rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:{"#CBFA7C" if on else "#A6B8AE"}">{i + 1:02d} · {k}</div>'
-            f'<div style="font:600 .92rem \'Space Grotesk\',Inter,sans-serif;color:#F0F7ED;margin-top:4px">{a}</div>'
-            f'<div style="font-size:.76rem;color:#A6B8AE">{b}</div></div>'
+            f'<div style="flex:1;min-width:120px;padding:12px 12px 10px;border:1px solid {"#5FE0D0" if on else "#1F4656"};'
+            f'background:{"rgba(95,224,208,.08)" if on else "#0B1D27"}">'
+            f'<div style="font:700 .66rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:{"#5FE0D0" if on else "#93B9C2"}">{i + 1:02d} · {k}</div>'
+            f'<div style="font:600 .92rem \'Space Grotesk\',Inter,sans-serif;color:#E8F7F6;margin-top:4px">{a}</div>'
+            f'<div style="font-size:.76rem;color:#93B9C2">{b}</div></div>'
         )
         if i < len(steps) - 1:
-            cells.append('<div style="align-self:center;color:#6E827A;font-size:1rem">→</div>')
+            cells.append('<div style="align-self:center;color:#6F8A94;font-size:1rem">→</div>')
     return f'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:.2rem 0 1rem">{"".join(cells)}</div>'
 
 
@@ -158,11 +158,11 @@ elif stage == "Model":
     fig = go.Figure()
     for a, b in M.lineage():
         (x0, y0), (x1, y1) = pos[a], pos[b]
-        fig.add_trace(go.Scatter(x=[x0, x1], y=[-y0, -y1], mode="lines", line=dict(color="#3A5A4E", width=1.5), hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=[x0, x1], y=[-y0, -y1], mode="lines", line=dict(color="#2E5666", width=1.5), hoverinfo="skip", showlegend=False))
     for L in ("bronze", "silver", "gold"):
         ns = [n for n in order if layer_of[n] == L]
         fig.add_trace(go.Scatter(x=[pos[n][0] for n in ns], y=[-pos[n][1] for n in ns], mode="markers+text", text=ns, textposition="top center",
-                                 marker=dict(size=16, color=LAYER_COLOR[L], line=dict(color="#101B1B", width=2)), name=L.title(),
+                                 marker=dict(size=16, color=LAYER_COLOR[L], line=dict(color="#04141C", width=2)), name=L.title(),
                                  hovertext=[f"{n}: {int(mdf.loc[mdf.model == n, 'rows'].iloc[0]):,} rows" for n in ns], hoverinfo="text"))
     fig.update_layout(title="Lineage: what each model is built from", xaxis=dict(visible=False, range=[-.4, 2.4]), yaxis=dict(visible=False, range=[-3.2, .6]),
                       legend=dict(orientation="h", y=1.08), margin=dict(l=8, r=8, t=80))
@@ -212,19 +212,19 @@ elif stage == "Metrics":
     left, right = st.columns([1.2, 1], gap="large")
     with left:
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=by_year["year"].astype(str), y=by_year["applications"], name="Applications", marker=dict(color="#3A5A4E", cornerradius=2)))
+        fig.add_trace(go.Bar(x=by_year["year"].astype(str), y=by_year["applications"], name="Applications", marker=dict(color="#2E5666", cornerradius=2)))
         fig.add_trace(go.Bar(x=by_year["year"].astype(str), y=by_year["originations"], name="Originations", marker=dict(color=t.S1, cornerradius=2)))
         fig.update_layout(title="Purchase applications and originations", barmode="overlay", legend=dict(orientation="h", y=1.08), margin=dict(t=80))
         t.chart(fig, height=340)
     with right:
         st.markdown("**KPI tree**")
         st.markdown(
-            f'<div style="font-size:.92rem;line-height:1.9;color:#C9D6CE">'
-            f'<b style="color:#CBFA7C">Originations</b> {K.fmt("originations", last.originations)}<br>'
+            f'<div style="font-size:.92rem;line-height:1.9;color:#C3D8DC">'
+            f'<b style="color:#5FE0D0">Originations</b> {K.fmt("originations", last.originations)}<br>'
             f'&nbsp;&nbsp;= Applications {K.fmt("applications", last.applications)}<br>'
             f'&nbsp;&nbsp;× Origination rate {K.fmt("origination_rate", last.origination_rate)}<br>'
-            f'<span style="color:#A6B8AE">&nbsp;&nbsp;&nbsp;&nbsp;driven by denial rate {K.fmt("denial_rate", last.denial_rate)} and withdrawals</span><br>'
-            f'<b style="color:#CBFA7C">Volume</b> ≈ Originations × average loan {K.fmt("avg_loan", last.avg_loan)}</div>',
+            f'<span style="color:#93B9C2">&nbsp;&nbsp;&nbsp;&nbsp;driven by denial rate {K.fmt("denial_rate", last.denial_rate)} and withdrawals</span><br>'
+            f'<b style="color:#5FE0D0">Volume</b> ≈ Originations × average loan {K.fmt("avg_loan", last.avg_loan)}</div>',
             unsafe_allow_html=True)
         st.caption("A change in originations always decomposes into demand (applications) and conversion (origination rate).")
     st.markdown("**Definitions**")
@@ -266,7 +266,7 @@ elif stage == "Train":
         p = CHAMP.model.predict(te[list(ml.FEATURES)])
         dec = pd.qcut(pd.Series(p).rank(method="first"), 10, labels=False)
         g = pd.DataFrame({"decile": dec + 1, "y": te[ml.TARGET].values}).groupby("decile")["y"].mean()
-        fig = go.Figure(go.Bar(x=g.index.astype(str), y=g.values, marker=dict(color=[t.S1 if i == 10 else "#3A5A4E" for i in g.index], cornerradius=2)))
+        fig = go.Figure(go.Bar(x=g.index.astype(str), y=g.values, marker=dict(color=[t.S1 if i == 10 else "#2E5666" for i in g.index], cornerradius=2)))
         fig.add_hline(y=float(te[ml.TARGET].mean()), line=dict(color=t.S2, dash="dot"), annotation_text="all markets", annotation_font_color=t.S2)
         fig.update_layout(title=f"Actual {ml.TEST_YEAR + 1} growth by predicted decile ({CHAMP.version})", xaxis_title="Predicted decile (10 = highest)",
                           yaxis=dict(tickformat=".0%"), margin=dict(t=70))
@@ -353,15 +353,15 @@ elif stage == "Monitor":
         {"label": "Serving version", "value": CHAMP.version, "note": CHAMP.name},
     ])
     fig = go.Figure(go.Bar(y=d["feature"], x=d["psi"], orientation="h",
-                           marker=dict(color=[t.S2 if s == "Retrain" else ("#D9C24A" if s == "Watch" else t.S1) for s in d["status"]], cornerradius=2)))
-    fig.add_vline(x=0.1, line=dict(color="#6E827A", dash="dot"), annotation_text="watch", annotation_position="bottom right", annotation_font_color="#A6B8AE")
+                           marker=dict(color=[t.S2 if s == "Retrain" else ("#F3D27A" if s == "Watch" else t.S1) for s in d["status"]], cornerradius=2)))
+    fig.add_vline(x=0.1, line=dict(color="#6F8A94", dash="dot"), annotation_text="watch", annotation_position="bottom right", annotation_font_color="#93B9C2")
     fig.add_vline(x=0.25, line=dict(color=t.S2, dash="dot"), annotation_text="retrain", annotation_position="top right", annotation_font_color=t.S2)
     fig.update_layout(title=f"Input drift: training ({ml.TRAIN_YEAR}) vs scoring ({ml.SCORE_YEAR}), population stability index",
                       xaxis=dict(type="log", title="PSI (log scale)"), margin=dict(l=8, t=70))
     t.chart(fig, height=340)
     feat = st.selectbox("Compare one feature's distribution", [k for k in ml.FEATURES if k != "is_metro"], format_func=lambda k: ml.FEATURES[k][0], key="dp_feat")
     fig = go.Figure()
-    fig.add_trace(go.Histogram(x=INFO["train"][feat], name=f"Training ({ml.TRAIN_YEAR})", marker_color="#3A5A4E", opacity=.85, nbinsx=40))
+    fig.add_trace(go.Histogram(x=INFO["train"][feat], name=f"Training ({ml.TRAIN_YEAR})", marker_color="#2E5666", opacity=.85, nbinsx=40))
     fig.add_trace(go.Histogram(x=INFO["score"][feat], name=f"Scoring ({ml.SCORE_YEAR})", marker_color=t.S1, opacity=.6, nbinsx=40))
     fig.update_layout(barmode="overlay", legend=dict(orientation="h", y=1.08), margin=dict(t=60))
     t.chart(fig, height=300)

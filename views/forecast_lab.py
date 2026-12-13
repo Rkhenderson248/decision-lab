@@ -66,7 +66,7 @@ if stage == "Demand":
         st.markdown("##### Chain demand by category")
         cats = {c: Y[[k for k in Y.columns if k.endswith(c)]].sum(axis=1) for c in D.CATEGORIES}
         fig = go.Figure()
-        pal = [t.S1, t.S2, t.S3, "#E8D26B", "#7FD0BE", t.BASE]
+        pal = [t.S1, t.S2, t.S3, "#F6DC8E", "#6FD3D6", t.BASE]
         for (c, v), col in zip(cats.items(), pal):
             fig.add_scatter(x=dates, y=v, name=c, stackgroup="one", line=dict(width=.5, color=col))
         fig.update_layout(yaxis_title="Units a week", legend=dict(orientation="h", y=1.12))
@@ -176,8 +176,8 @@ elif stage == "Uncertainty":
     j = list(Y.columns).index(pick)
     fd = S.folds[-1]; o = fd["o"]; x = dates[o + 1:o + 1 + F.H]
     fig = go.Figure()
-    fig.add_scatter(x=list(x) + list(x[::-1]), y=list(c95["U"][:, j]) + list(c95["L"][::-1, j]), fill="toself", fillcolor="rgba(143,162,240,.18)", line=dict(width=0), name="95%")
-    fig.add_scatter(x=list(x) + list(x[::-1]), y=list(c80["U"][:, j]) + list(c80["L"][::-1, j]), fill="toself", fillcolor="rgba(203,250,124,.22)", line=dict(width=0), name="80%")
+    fig.add_scatter(x=list(x) + list(x[::-1]), y=list(c95["U"][:, j]) + list(c95["L"][::-1, j]), fill="toself", fillcolor="rgba(122,168,255,.18)", line=dict(width=0), name="95%")
+    fig.add_scatter(x=list(x) + list(x[::-1]), y=list(c80["U"][:, j]) + list(c80["L"][::-1, j]), fill="toself", fillcolor="rgba(95,224,208,.22)", line=dict(width=0), name="80%")
     fig.add_scatter(x=x, y=fd["gbm"][:, j], name="Forecast", line=dict(color=t.S1, width=2.5))
     fig.add_scatter(x=x, y=fd["y"][:, j], name="Actual", mode="lines+markers", line=dict(color=t.INK, width=1.5))
     fig.update_layout(legend=dict(orientation="h", y=1.12))
@@ -242,8 +242,8 @@ elif stage == "Monitor":
     with b:
         fig = go.Figure()
         for s in S.tracking.columns:
-            fig.add_scatter(x=dates, y=S.tracking[s], name=s, line=dict(color=t.S2 if s == pick else "rgba(166,184,174,.35)", width=2.5 if s == pick else 1), showlegend=False)
-        fig.add_hrect(y0=-4, y1=4, fillcolor="rgba(203,250,124,.06)", line_width=0)
+            fig.add_scatter(x=dates, y=S.tracking[s], name=s, line=dict(color=t.S2 if s == pick else "rgba(147,185,194,.35)", width=2.5 if s == pick else 1), showlegend=False)
+        fig.add_hrect(y0=-4, y1=4, fillcolor="rgba(95,224,208,.06)", line_width=0)
         fig.update_layout(yaxis_title="Drift score (z)", title=dict(text=f"{pick} against the other stores", font=dict(size=13)))
         t.chart(fig, 360)
     ui.call("The alert fired four weeks after the competitor opened, on one store only. The response is a re-forecast "
